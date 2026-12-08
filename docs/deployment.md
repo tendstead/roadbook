@@ -15,24 +15,23 @@ releases. Follow that pattern, independently of the UI library's npm release flo
 A merge, label or ordinary push does not publish. Publishing does not deploy.
 The image name is derived from GitHub repository context; the proposed name is
 `ghcr.io/tendstead/roadbook`. There is no repository or package there created by
-this setup. No `latest` image alias is used by the inherited release script.
+this setup. The shared Action publishes only versioned images.
 
 ## Included, but not enabled
 
-`scripts/release.mjs` and `scripts/release.test.mjs` are copied unchanged from the
-local shopping-list reference. They handle SemVer allocation, dispatch guards,
-rerun recovery, registry identity validation, and release ordering.
-`docs/templates/release.yml.example` adapts its release workflow and is outside
-`.github/workflows`, so GitHub cannot run it yet. It explicitly calls
-`make app-check`; that target now runs the complete application checks. The
-release workflow remains inactive until release activation is explicitly requested.
+`docs/templates/release.yml.example` pins the shared [Tendstead GHCR Action](https://github.com/tendstead/build-tools)
+to a commit SHA. The Action handles version allocation, rerun recovery, and
+registry verification. Its release tests run in the shared repository.
+Roadbook's `make app-check` runs the application checks and validates the
+template. The template stays outside `.github/workflows` until release
+activation is explicitly requested.
 
 To activate after implementation:
 
 - Supply the reviewed multi-stage Dockerfile and static frontend build; include
   a non-root runtime, healthcheck command, readiness behavior and migration strategy.
-- Implement `make app-check` to run `make deps check` using the completed app's
-  containerized tooling. Keep release-script tests in the full check suite.
+- Install the app's locked dependencies before running `make app-check` in the
+  verification job.
 - Copy the template to `.github/workflows/release.yml`, validate both workflows
   with actionlint, review Docker context exclusions, and run the full app checks.
 - Confirm repository/organization permissions allow Actions to create release

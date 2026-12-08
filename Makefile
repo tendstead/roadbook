@@ -1,7 +1,7 @@
 TOOLS = docker compose -p roadbook-tools -f compose.tools.yaml
 export LOCAL_UID := $(shell id -u)
 export LOCAL_GID := $(shell id -g)
-.PHONY: help deps fmt fmt-check lint vet vuln test service-test e2e build up down logs check app-check release-test workflow-lint hooks
+.PHONY: help deps fmt fmt-check lint vet vuln test service-test e2e build up down logs check app-check workflow-lint hooks
 help:
 	@echo "Roadbook: deps fmt lint vet test service-test e2e build check up down logs hooks"
 deps:
@@ -25,7 +25,6 @@ vuln:
 test:
 	$(TOOLS) run --rm go go test -race -count=1 ./cmd/... ./internal/...
 	$(TOOLS) run --rm frontend npm test
-	$(MAKE) release-test
 service-test:
 	sh scripts/test-containers.sh service
 e2e:
@@ -40,9 +39,7 @@ logs:
 	docker compose -p roadbook logs -f --tail=100
 check: fmt-check lint vet vuln test service-test e2e build workflow-lint
 app-check: check
-release-test:
-	$(TOOLS) run --rm frontend node --test /app/scripts/release.test.mjs
 workflow-lint:
-	docker run --rm --cpus 1 --memory 128m -v "$(CURDIR):/repo:ro" -w /repo rhysd/actionlint:1.7.12 -no-color .github/workflows/checks.yml
+	docker run --rm --cpus 1 --memory 128m -v "$(CURDIR):/repo:ro" -w /repo rhysd/actionlint:1.7.12 -no-color .github/workflows/*.yml docs/templates/release.yml.example
 hooks:
 	pre-commit install
