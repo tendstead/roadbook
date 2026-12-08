@@ -11,7 +11,7 @@ services:
     cpus: 1
     mem_limit: 512m
   service:
-    image: golang:1.27.3
+    image: golang:1.27.4
     working_dir: /app
     volumes: [".:/app", "test-go-mod:/go/pkg/mod", "test-go-build:/root/.cache/go-build"]
     environment: {TEST_DATABASE_URL: "postgres://roadbook:test-only@db:5432/roadbook?sslmode=disable", SERVICE_TEST: "1"}
