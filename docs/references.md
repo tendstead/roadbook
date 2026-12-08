@@ -15,15 +15,11 @@ local checkouts, not claims about remote default branches or a running deploymen
 - `../ui`: `package.json`, `src/lib/index.ts`, and shopping-list's shell usage
   establish published `@tendstead/ui` / `AppShell` / theme integration.
 
-The two release JavaScript files originally came from shopping-list.
-They now include the publishing recovery changes from [Vision Bill PR #22](https://github.com/tendstead/vision-bill/pull/22).
-The release workflow setup is adapted from shopping-list. No shopping-specific
-application code was copied. No license file was found in the shopping-list
-reference search. Inspection of the release scripts' Git history lists Alexander
-Heinecke as their sole recorded author. The user's request to reuse their tooling
-and apply Elastic License 2.0 is the permission basis for including that tooling
-here under ELv2; retain this source provenance. This does not change the license
-of shopping-list, vision-bill, or any third-party dependency.
+Roadbook originally copied the release tooling from Shopping List. Its current
+workflow template uses the shared [Tendstead GHCR Action](https://github.com/tendstead/build-tools),
+which includes the publishing recovery changes from [Vision Bill PR #22](https://github.com/tendstead/vision-bill/pull/22).
+Alexander Heinecke is the sole recorded author of the original scripts. The
+maintainer authorized reuse of those scripts under Elastic License 2.0.
 
 The root `LICENSE` is the unmodified Elastic License 2.0 text obtained from
 `https://raw.githubusercontent.com/elastic/elasticsearch/main/licenses/ELASTIC-LICENSE-2.0.txt`.
