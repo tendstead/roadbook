@@ -19,9 +19,10 @@ this setup. No `latest` image alias is used by the inherited release script.
 
 ## Included, but not enabled
 
-`scripts/release.mjs` and `scripts/release.test.mjs` are copied unchanged from the
-local shopping-list reference. They handle SemVer allocation, dispatch guards,
-rerun recovery, registry identity validation, and release ordering.
+`scripts/release.mjs` and `scripts/release.test.mjs` originated in Shopping List
+and include the publishing recovery changes from Vision Bill. They handle SemVer
+allocation, dispatch guards, rerun recovery, registry identity validation, and
+release ordering.
 `docs/templates/release.yml.example` adapts its release workflow and is outside
 `.github/workflows`, so GitHub cannot run it yet. It explicitly calls
 `make app-check`; that target now runs the complete application checks. The

@@ -15,8 +15,9 @@ local checkouts, not claims about remote default branches or a running deploymen
 - `../ui`: `package.json`, `src/lib/index.ts`, and shopping-list's shell usage
   establish published `@tendstead/ui` / `AppShell` / theme integration.
 
-The two release JavaScript files are unchanged local copies from shopping-list;
-release workflow setup is adapted from the same source. No shopping-specific
+The two release JavaScript files originally came from shopping-list.
+They now include the publishing recovery changes from [Vision Bill PR #22](https://github.com/tendstead/vision-bill/pull/22).
+The release workflow setup is adapted from shopping-list. No shopping-specific
 application code was copied. No license file was found in the shopping-list
 reference search. Inspection of the release scripts' Git history lists Alexander
 Heinecke as their sole recorded author. The user's request to reuse their tooling
