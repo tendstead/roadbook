@@ -5,7 +5,7 @@ against main, with signed commits. Keep changes focused and explain the user
 problem and verification. AI-assisted contributions need the same review and
 tests as any other contribution; disclose assistance in the PR template.
 
-Build tools run in Docker. Run `make deps`, `make hooks`, then `make check` before
+Build tools run in Docker. Run `make docker-deps`, `make hooks`, then `make check` before
 submitting. Hooks require pre-commit installed locally and run formatting, lint,
 types and Go vet. Unit tests run with `make test`; PostgreSQL/API tests with
 `make service-test`; browser tests with `make e2e`. All service tests use disposable
