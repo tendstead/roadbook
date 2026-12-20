@@ -56,7 +56,7 @@ implementation plan for the full feature scope.
 
 ## Run and verify
 
-Install Docker Compose and Make, run `make deps`, copy `.env.example` to `.env`,
+Install Docker Compose and Make, run `make docker-deps`, copy `.env.example` to `.env`,
 set a random database password, then run `make up`. Open `http://127.0.0.1:8082`.
 For an existing dedicated database use `docker compose -f compose.external.yaml`.
 

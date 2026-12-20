@@ -1,5 +1,17 @@
 # Development and Git flow
 
+For a Docker-free loop, install GNU Make, Go matching go.mod, Node 24 and npm.
+Run `make deps` after cloning or changing dependencies. Use `make fmt` to rewrite
+Go and frontend sources. Run `make check-local` for formatting checks, Go vet,
+frontend static checks and unit tests. Go tests run one package at a time and
+Vitest uses one worker. Database and browser suites stay in `make check`.
+
+For Docker-only development, `make check` installs container dependencies and
+runs the full suite. Use `make docker-deps` before individual container targets
+and `make docker-fmt` for container formatting. The frontend containers share
+`web/node_modules` with the checkout. Run `make deps` again when switching back
+to host checks so native npm packages match the host.
+
 ## Structure and tooling
 
 Use shopping-list as a reference, without carrying over shopping-specific domain
@@ -9,7 +21,7 @@ SQL migrations in `internal/store/migrations`. Node is a build/test dependency,
 not a production server. Put optional service adapters behind internal interfaces.
 
 Dependency manifests and lockfiles are committed. Containerized commands match
-shopping-list: `deps`, `fmt`, `lint`, `vet`, `vuln`, `test`, `service-test`, `e2e`,
+shopping-list: `docker-deps`, `docker-fmt`, `lint`, `vet`, `vuln`, `test`, `service-test`, `e2e`,
 `build`, `up`, `down`, `logs`, and `check`. Use the published `@tendstead/ui`
 package, never a sibling checkout link. Run `make hooks` to install pre-commit
 formatting, lint/types, and vet checks. Contributors need Docker, Compose, Make,
