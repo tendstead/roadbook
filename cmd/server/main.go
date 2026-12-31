@@ -1,6 +1,8 @@
 package main
 
 import (
+	"github.com/tendstead/backend/metrics"
+
 	"context"
 	"embed"
 	"io/fs"
@@ -51,6 +53,8 @@ func run() error {
 		return err
 	}
 	server := &http.Server{Addr: ":" + env("PORT", "8080"), Handler: httpapi.New(s.Pool.Ping, assets), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 60 * time.Second}
+	stopMetrics := metrics.Attach(server, os.Getenv("TENDSTEAD_METRICS_ADDR"))
+	defer stopMetrics()
 	result := make(chan error, 1)
 	go func() { slog.Info("Roadbook listening", "address", server.Addr); result <- server.ListenAndServe() }()
 	select {

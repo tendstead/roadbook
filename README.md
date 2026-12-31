@@ -68,3 +68,16 @@ the production build and workflow syntax. `make hooks` installs pre-commit hooks
 [Development and Git flow](docs/development.md) ·
 [Release and deployment](docs/deployment.md) ·
 [Source references](docs/references.md)
+
+### Optional private monitoring
+
+Set `TENDSTEAD_METRICS_ADDR` to an explicit loopback or private IP and port
+to serve Prometheus metrics at `/metrics` on a separate listener. Leave it
+unset to disable instrumentation. Use an address reachable only by the
+collector. This endpoint has no authentication. Do not expose it through
+the public proxy. Wildcard binds and hostnames are rejected.
+
+The shared Tendstead backend reports Go runtime metrics, active requests,
+HTTP status classes and request durations. Routes use registered patterns
+when available. Query strings and raw request paths are excluded. Listener
+failure logs a warning and leaves the application running.
