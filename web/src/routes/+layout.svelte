@@ -15,12 +15,12 @@
   );
 </script>
 
-<svelte:head
-  ><title>{title} · Roadbook</title><meta
+<svelte:head>
+  <title>{title} · Roadbook</title><meta
     name="description"
     content="Your vehicle history, fuel and running costs."
-  /></svelte:head
->
+  />
+</svelte:head>
 <AppShell
   brand="Tendstead"
   appLabel="Roadbook"
